@@ -1,14 +1,19 @@
 # Václav Vaník Coding Standard
 
-The Václav Vaník Coding Standard `VVCS` is a set of [PHP_CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
+The Václav Vaník Coding Standard `VVCS` is a set of [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer)
 rules applied to my projects.
 
 VVCS is inspired by [Doctrine Coding Standard](https://github.com/doctrine/coding-standard)
 and heavily based on [Slevomat Coding Standard](https://github.com/slevomat/coding-standard).
 
+## Requirements
+
+- PHP `^7.3 || ^8.0`
+- [Composer](https://getcomposer.org/download/)
+
 ## Installation
 
-The recommended way to install PHP CS Fixer is to use [Composer](https://getcomposer.org/download/)
+The recommended way to install VVCS is to use [Composer](https://getcomposer.org/download/)
 in a dedicated `composer.json` file in your project, for example in the
 `tools/php-coding-standard` directory:
 
@@ -21,16 +26,21 @@ cp tools/php-coding-standard/vendor/vaclavvanik/coding-standard/.gitignore tools
 
 ## Configuration
 
-Dist configuration file: [phpcs.dist.xml](./phpcs.dist.xml).
+Dist configuration file: [phpcs.dist.xml](./phpcs.dist.xml). It is meant to be
+placed in `tools/php-coding-standard/.phpcs.xml` and checks `../../src` and
+`../../test` by default - adjust the `<file>` paths to match your project layout.
 
-[Ruleset documentation](https://github.com/squizlabs/PHP_CodeSniffer/wiki/Annotated-Ruleset).
+To enable or disable individual rules, edit `.phpcs.xml` - see the commented-out
+examples in [phpcs.dist.xml](./phpcs.dist.xml).
+
+[Ruleset documentation](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Annotated-Ruleset).
 
 ## Usage
 
 Fix:
 
-`./tools/php-coding-standard/vendor/bin/phpcbf --basepath=. --standard=tools/php-coding-standard/.phpcs.xml`
+`./tools/php-coding-standard/vendor/bin/phpcbf --standard=tools/php-coding-standard/.phpcs.xml`
 
 Check:
 
-`./tools/php-coding-standard/vendor/bin/phpcs --basepath=. --standard=tools/php-coding-standard/.phpcs.xml`
+`./tools/php-coding-standard/vendor/bin/phpcs --standard=tools/php-coding-standard/.phpcs.xml`
