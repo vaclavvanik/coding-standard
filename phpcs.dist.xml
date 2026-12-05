@@ -16,6 +16,10 @@
     <file>../../src</file>
     <file>../../test</file>
 
+    <!-- PHP 8.3 and newer: use VaclavVanikPhp83 instead of VaclavVanik and set php_version
+    <config name="php_version" value="80300"/>
+    -->
+
     <rule ref="VaclavVanik">
         <!--
         <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingTraversableTypeHintSpecification"/>

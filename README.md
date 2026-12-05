@@ -33,6 +33,17 @@ placed in `tools/php-coding-standard/.phpcs.xml` and checks `../../src` and
 To enable or disable individual rules, edit `.phpcs.xml` - see the commented-out
 examples in [phpcs.dist.xml](./phpcs.dist.xml).
 
+### PHP 8.3 and newer
+
+Projects on PHP 8.3 and newer can use the `VaclavVanikPhp83` ruleset instead of `VaclavVanik`. It adds rules
+which need newer PHP, currently native type hints for class constants. Set `php_version` in `.phpcs.xml`:
+
+```xml
+<config name="php_version" value="80300"/>
+
+<rule ref="VaclavVanikPhp83"/>
+```
+
 [Ruleset documentation](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Annotated-Ruleset).
 
 ## Usage

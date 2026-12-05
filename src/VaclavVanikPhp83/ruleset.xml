@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset
+        name="VaclavVanikPhp83"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../vendor/squizlabs/php_codesniffer/phpcs.xsd"
+>
+    <description>VaclavVanik coding standard for projects on PHP 8.3 and newer.</description>
+
+    <rule ref="VaclavVanik"/>
+
+    <!-- Require native type hint for class constants (needs slevomat/coding-standard 8.16, i.e. PHP 7.4+ to run) -->
+    <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
+</ruleset>
