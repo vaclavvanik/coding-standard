@@ -118,6 +118,7 @@
         <properties>
             <property name="groups" type="array">
                 <element value="uses"/>
+                <element value="enum cases"/>
                 <!-- You don't care about the order among the properties. The same can be done with "properties" shortcut -->
                 <element value="public properties, protected properties, private properties"/>
                 <element value="static properties"/>
@@ -164,6 +165,8 @@
             <property name="linesCountAfterLast" value="0"/>
         </properties>
     </rule>
+    <!-- Require consistent property declaration (modifiers order, spacing around type hint) -->
+    <rule ref="SlevomatCodingStandard.Classes.PropertyDeclaration"/>
     <!-- Require one space before property -->
     <rule ref="SlevomatCodingStandard.Classes.PropertySpacing">
         <properties>
@@ -456,7 +459,6 @@
             </property>
         </properties>
     </rule>
-    <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHintSpacing"/>
     <rule ref="SlevomatCodingStandard.TypeHints.ReturnTypeHint">
         <properties>
             <property name="traversableTypeHints" type="array">
