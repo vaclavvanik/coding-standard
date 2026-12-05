@@ -143,6 +143,8 @@
             <property name="maxLinesCountBeforeWithoutComment" value="1"/>
         </properties>
     </rule>
+    <!-- Forbid constructor property promotion (PHP 8.0+) -->
+    <rule ref="SlevomatCodingStandard.Classes.DisallowConstructorPropertyPromotion"/>
     <!-- Forbid LSB for constants (static::FOO) -->
     <rule ref="SlevomatCodingStandard.Classes.DisallowLateStaticBindingForConstants"/>
     <!-- Forbid more than one constant declared per statement -->
