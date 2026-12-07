@@ -36,7 +36,8 @@ examples in [phpcs.dist.xml](./phpcs.dist.xml).
 ### PHP 8.3 and newer
 
 Projects on PHP 8.3 and newer can use the `VaclavVanikPhp83` ruleset instead of `VaclavVanik`. It adds rules
-which need newer PHP, currently native type hints for class constants. Set `php_version` in `.phpcs.xml`:
+which need newer PHP, currently native type hints for class constants and format of union type hints.
+Set `php_version` in `.phpcs.xml`:
 
 ```xml
 <config name="php_version" value="80300"/>

@@ -125,6 +125,8 @@
             <property name="fixable" value="true"/>
         </properties>
     </rule>
+    <!-- Require one empty line between class members -->
+    <rule ref="SlevomatCodingStandard.Classes.ClassMemberSpacing"/>
     <!-- Require given class structure -->
     <rule ref="SlevomatCodingStandard.Classes.ClassStructure">
         <properties>
@@ -294,6 +296,14 @@
     <rule ref="SlevomatCodingStandard.Commenting.InlineDocCommentDeclaration"/>
     <!-- Require comments with single line written as one-liners -->
     <rule ref="SlevomatCodingStandard.Commenting.RequireOneLinePropertyDocComment"/>
+    <!--
+    Require @throws annotations in alphabetical order.
+    Disabled: the sniff exists since slevomat/coding-standard 8.28, which needs PHP 7.4+ and
+    squizlabs/php_codesniffer 4, and this standard still supports slevomat/coding-standard 8.15 (PHP 7.3).
+    A ruleset referencing a sniff which is not installed fails. Projects with slevomat/coding-standard 8.28
+    and newer can enable it in their .phpcs.xml.
+    <rule ref="SlevomatCodingStandard.Commenting.ThrowsAnnotationsOrder"/>
+    -->
     <!-- Forbid assignments in conditions -->
     <rule ref="SlevomatCodingStandard.ControlStructures.AssignmentInCondition"/>
     <!-- Require consistent spacing for block structures -->
@@ -331,6 +341,19 @@
     </rule>
     <!-- Require language constructs without parentheses -->
     <rule ref="SlevomatCodingStandard.ControlStructures.LanguageConstructWithParentheses"/>
+    <!-- Split condition to multiline if line length > 120 chars, boolean operator on the next line -->
+    <rule ref="SlevomatCodingStandard.ControlStructures.RequireMultiLineCondition">
+        <properties>
+            <property name="minLineLength" value="121"/>
+            <property name="booleanOperatorOnPreviousLine" value="false"/>
+        </properties>
+    </rule>
+    <!-- Split ternary operator to multiline if line length > 120 chars -->
+    <rule ref="SlevomatCodingStandard.ControlStructures.RequireMultiLineTernaryOperator">
+        <properties>
+            <property name="lineLengthLimit" value="120"/>
+        </properties>
+    </rule>
     <!-- Require usage of null coalesce operator equal operator when possible -->
     <rule ref="SlevomatCodingStandard.ControlStructures.RequireNullCoalesceEqualOperator"/>
     <!-- Require usage of null coalesce operator when possible -->
@@ -345,6 +368,8 @@
     <rule ref="SlevomatCodingStandard.Exceptions.DeadCatch"/>
     <!-- Require using Throwable instead of Exception -->
     <rule ref="SlevomatCodingStandard.Exceptions.ReferenceThrowableOnly"/>
+    <!-- Require non-capturing catch when the variable with exception is not used (PHP 8.0+) -->
+    <rule ref="SlevomatCodingStandard.Exceptions.RequireNonCapturingCatch"/>
     <!-- Ensure Arrow Functions declaration format -->
     <rule ref="SlevomatCodingStandard.Functions.ArrowFunctionDeclaration">
         <properties>
@@ -355,6 +380,14 @@
     </rule>
     <!-- Require no space before colon and one space after it in named argument (PHP 8.0+) -->
     <rule ref="SlevomatCodingStandard.Functions.NamedArgumentSpacing"/>
+    <!-- Require arrow function instead of closure with single return (PHP 7.4+) -->
+    <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>
+    <!-- Split function or method call to multiline if line length > 120 chars -->
+    <rule ref="SlevomatCodingStandard.Functions.RequireMultiLineCall">
+        <properties>
+            <property name="minLineLength" value="121"/>
+        </properties>
+    </rule>
     <!-- Require commas after the last parameter in function or method call -->
     <rule ref="SlevomatCodingStandard.Functions.RequireTrailingCommaInCall"/>
     <!-- Require trailing comma in multi-line closure use (PHP 8.0+) -->

@@ -10,4 +10,15 @@
 
     <!-- Require native type hint for class constants (needs slevomat/coding-standard 8.16, i.e. PHP 7.4+ to run) -->
     <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
+
+    <!-- Require short nullable (?int), null on the last position and no spaces in union and intersection type hints
+         (needs slevomat/coding-standard 8.16) -->
+    <rule ref="SlevomatCodingStandard.TypeHints.DNFTypeHintFormat">
+        <properties>
+            <property name="withSpacesAroundOperators" value="no"/>
+            <property name="withSpacesInsideParentheses" value="no"/>
+            <property name="shortNullable" value="yes"/>
+            <property name="nullPosition" value="last"/>
+        </properties>
+    </rule>
 </ruleset>
