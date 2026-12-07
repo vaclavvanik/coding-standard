@@ -321,6 +321,8 @@
             </property>
         </properties>
     </rule>
+    <!-- Forbid empty(), it hides the type of the value -->
+    <rule ref="SlevomatCodingStandard.ControlStructures.DisallowEmpty"/>
     <!-- Forbid fancy yoda conditions -->
     <rule ref="SlevomatCodingStandard.ControlStructures.DisallowYodaComparison"/>
     <!-- Require usage of early exit -->
